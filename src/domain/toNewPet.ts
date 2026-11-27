@@ -1,4 +1,5 @@
 import type { NewPet } from '@/repositories/petRepository';
+import { parseDecimal } from './number';
 
 type PetForm = {
   name: string;
@@ -11,14 +12,6 @@ type PetForm = {
   otherSpecies: string;
   //   neutered: string;
   coat: string;
-};
-
-const parseDecimal = (text: string) => {
-  const trimmed = text.trim();
-  if (trimmed.length === 0) {
-    return undefined;
-  }
-  return Number(trimmed.replace(',', '.'));
 };
 
 export const toNewPet = (form: PetForm): NewPet => {
