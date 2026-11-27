@@ -9,6 +9,7 @@ const validForm = {
   birthDate: '',
   coat: '',
   microchip: '',
+  weight: '',
 };
 
 describe('toNewPet', () => {
@@ -80,5 +81,29 @@ describe('toNewPet', () => {
     const result = toNewPet({ ...validForm, microchip });
 
     expect(result.microchip).toBe('125478TH');
+  });
+  it('converts a weight with a decimal comma into a number', () => {
+    const weight = '4,5';
+    const result = toNewPet({ ...validForm, weight });
+
+    expect(result.peso).toBe(4.5);
+  });
+  it('accepts a weight with a decimal point', () => {
+    const weight = '4.5';
+    const result = toNewPet({ ...validForm, weight });
+
+    expect(result.peso).toBe(4.5);
+  });
+  it('does not turn an empty weight into zero', () => {
+    const weight = '';
+    const result = toNewPet({ ...validForm, weight });
+
+    expect(result.peso).toBeUndefined();
+  });
+  it('does not turn a weight with only spaces into zero', () => {
+    const weight = '   ';
+    const result = toNewPet({ ...validForm, weight });
+
+    expect(result.peso).toBeUndefined();
   });
 });

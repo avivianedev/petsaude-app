@@ -7,10 +7,18 @@ type PetForm = {
   microchip: string;
   breed: string;
   birthDate: string;
-  //   weight: string;
+  weight: string;
   otherSpecies: string;
   //   neutered: string;
   coat: string;
+};
+
+const parseDecimal = (text: string) => {
+  const trimmed = text.trim();
+  if (trimmed.length === 0) {
+    return undefined;
+  }
+  return Number(trimmed.replace(',', '.'));
 };
 
 export const toNewPet = (form: PetForm): NewPet => {
@@ -25,6 +33,7 @@ export const toNewPet = (form: PetForm): NewPet => {
     raca: form.breed.trim() || undefined,
     data_nascimento: form.birthDate || undefined,
     microchip: form.microchip.trim() || undefined,
+    peso: parseDecimal(form.weight),
   };
 
   return newPet;
