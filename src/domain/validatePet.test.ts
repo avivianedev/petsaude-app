@@ -6,6 +6,7 @@ const validForm = {
   sex: 'Macho',
   otherSpecies: 'Coelho',
   birthDate: '',
+  weight: '',
 };
 const today = '2026-11-27';
 
@@ -76,5 +77,25 @@ describe('validatePet', () => {
     const birthDate = '2026-11-27';
     const result = validatePet({ ...validForm, birthDate }, today);
     expect(result).toEqual({});
+  });
+  it('returns an error when "weight" is an invalid value', () => {
+    const weight = '4,5,5';
+    const result = validatePet({ ...validForm, weight }, today);
+    expect(result).toEqual({ weight: 'O peso não é um número válido' });
+  });
+  it('returns an error when weight is a negative number', () => {
+    const weight = '-3';
+    const result = validatePet({ ...validForm, weight }, today);
+    expect(result).toEqual({ weight: 'O peso não é um número válido' });
+  });
+  it('does not return an error when the weight has only spaces', () => {
+    const weight = '   ';
+    const result = validatePet({ ...validForm, weight }, today);
+    expect(result.weight).toBeUndefined();
+  });
+  it('does not return an error when the weight has a decimal comma', () => {
+    const weight = '4,5';
+    const result = validatePet({ ...validForm, weight }, today);
+    expect(result.weight).toBeUndefined();
   });
 });
