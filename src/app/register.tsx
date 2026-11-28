@@ -191,6 +191,11 @@ export default function Register() {
         />
 
         <Link href='/'>Voltar ao início</Link>
+        {error !== null && (
+          <Text accessibilityRole='alert' style={styles.errorMessage}>
+            {error}
+          </Text>
+        )}
 
         <PrimaryButton
           title='Cadastrar pet'
@@ -236,5 +241,10 @@ const styles = StyleSheet.create({
   content: {
     padding: spacing.lg,
     paddingVertical: spacing.xxl,
+  },
+  errorMessage: {
+    ...typography.caption,
+    color: colors.danger,
+    textAlign: 'center',
   },
 });
