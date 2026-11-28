@@ -6,6 +6,7 @@ import { SelectField } from '@/components/SelectField';
 import breeds from '@/data/breeds.json';
 import { formatDate, formatDisplayDate } from '@/domain/date';
 import { validatePet } from '@/domain/validatePet';
+import { useCreatePet } from '@/hooks/useCreatePet';
 import {
   colors,
   fontFamily,
@@ -30,9 +31,14 @@ export default function Register() {
   const [showPicker, setShowPicker] = useState(false);
   const breedsBySpecies: Record<string, string[]> = breeds;
   const today = new Date();
+  const { savePet, error, isSaving } = useCreatePet();
 
   const handleSelect = (item: string) => {
     setForm({ ...form, breed: item });
+  };
+
+  const handleSubmit = async () => {
+    await savePet(form);
   };
 
   const [form, setForm] = useState({
@@ -188,8 +194,8 @@ export default function Register() {
 
         <PrimaryButton
           title='Cadastrar pet'
-          onPress={() => console.log('ok')}
-          disable={!isValid}
+          onPress={() => handleSubmit()}
+          disable={!isValid || isSaving}
         />
       </ScrollView>
     </KeyboardAvoidingView>
