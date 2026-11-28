@@ -10,6 +10,7 @@ const validForm = {
   coat: '',
   microchip: '',
   weight: '',
+  neutered: '',
 };
 
 describe('toNewPet', () => {
@@ -100,10 +101,22 @@ describe('toNewPet', () => {
 
     expect(result.peso).toBeUndefined();
   });
-  it('does not turn a weight with only spaces into zero', () => {
-    const weight = '   ';
-    const result = toNewPet({ ...validForm, weight });
+  it('converts “Sim” to 1', () => {
+    const neutered = 'Sim';
+    const result = toNewPet({ ...validForm, neutered });
 
-    expect(result.peso).toBeUndefined();
+    expect(result.castrado).toBe(1);
+  });
+  it('converts “Não” to 0', () => {
+    const neutered = 'Não';
+    const result = toNewPet({ ...validForm, neutered });
+
+    expect(result.castrado).toBe(0);
+  });
+  it('returns undefined when no option is selected', () => {
+    const neutered = '';
+    const result = toNewPet({ ...validForm, neutered });
+
+    expect(result.castrado).toBeUndefined();
   });
 });

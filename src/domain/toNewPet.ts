@@ -10,8 +10,14 @@ type PetForm = {
   birthDate: string;
   weight: string;
   otherSpecies: string;
-  //   neutered: string;
+  neutered: string;
   coat: string;
+};
+
+export const getNeutered = (neutered: string) => {
+  if (neutered === 'Sim') return 1;
+  if (neutered === 'Não') return 0;
+  return undefined;
 };
 
 export const toNewPet = (form: PetForm): NewPet => {
@@ -27,6 +33,7 @@ export const toNewPet = (form: PetForm): NewPet => {
     data_nascimento: form.birthDate || undefined,
     microchip: form.microchip.trim() || undefined,
     peso: parseDecimal(form.weight),
+    castrado: getNeutered(form.neutered),
   };
 
   return newPet;
