@@ -18,11 +18,15 @@ export const useCreatePet = () => {
 
       return id;
     } catch {
-      setError('Não foi possível salvar o pet. Tente novamente');
+      setError('Não foi possível salvar o pet.');
       return null;
     } finally {
       setIsSaving(false);
     }
   }
-  return { savePet, error, isSaving };
+
+  const clearError = () => {
+    setError(null);
+  };
+  return { savePet, error, isSaving, clearError };
 };

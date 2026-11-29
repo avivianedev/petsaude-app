@@ -1,5 +1,5 @@
 import { colors, radius, sizes, spacing, typography } from '@/theme/tokens';
-import React, { useState } from 'react';
+import React from 'react';
 import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
 
 type FeedbackType = 'success' | 'error' | 'warning';
@@ -8,7 +8,7 @@ type FeedbackBannerProps = {
   variant: FeedbackType;
   message: string;
   icon: React.ReactNode;
-  onConfirm?: () => void;
+  onConfirm: () => void;
   visible: boolean;
 };
 
@@ -19,39 +19,32 @@ export const FeedbackBanner = ({
   onConfirm,
   visible,
 }: FeedbackBannerProps) => {
-  const [isOpen, setIsOpen] = useState(true);
-
   return (
-    <>
-      <Pressable onPress={() => setIsOpen(true)}>
-        <Text>Abrir modal</Text>
-      </Pressable>
-      <Modal
-        visible={isOpen}
-        animationType='slide'
-        transparent={true}
-        onRequestClose={() => setIsOpen(false)}
-      >
-        <View style={styles.modalBg}>
-          <View style={[styles.modalContainer, styles[variant]]}>
-            <View style={styles.sectionIcon}>
-              <View style={[styles[`button_${variant}`], styles.icon]}>
-                {icon}
-              </View>
-              <Text accessibilityRole='alert' style={styles.text}>
-                {message}
-              </Text>
+    <Modal
+      visible={visible}
+      animationType='slide'
+      transparent={true}
+      onRequestClose={onConfirm}
+    >
+      <View style={styles.modalBg}>
+        <View style={[styles.modalContainer, styles[variant]]}>
+          <View style={styles.sectionIcon}>
+            <View style={[styles[`button_${variant}`], styles.icon]}>
+              {icon}
             </View>
-            <Pressable
-              style={[styles.btn, styles[`button_${variant}`]]}
-              onPress={onConfirm}
-            >
-              <Text style={styles.text}>OK</Text>
-            </Pressable>
+            <Text accessibilityRole='alert' style={styles.text}>
+              {message}
+            </Text>
           </View>
+          <Pressable
+            style={[styles.btn, styles[`button_${variant}`]]}
+            onPress={onConfirm}
+          >
+            <Text style={styles.text}>OK</Text>
+          </Pressable>
         </View>
-      </Modal>
-    </>
+      </View>
+    </Modal>
   );
 };
 

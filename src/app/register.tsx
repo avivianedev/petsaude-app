@@ -35,7 +35,7 @@ export default function Register() {
   const [isSaved, setIsSaved] = useState(false);
   const breedsBySpecies: Record<string, string[]> = breeds;
   const today = new Date();
-  const { savePet, error, isSaving } = useCreatePet();
+  const { savePet, error, isSaving, clearError } = useCreatePet();
 
   const handleSelect = (item: string) => {
     setForm({ ...form, breed: item });
@@ -197,25 +197,21 @@ export default function Register() {
 
         <Link href='/'>Voltar ao início</Link>
 
-        {isSaved && (
-          <FeedbackBanner
-            variant='success'
-            message='Cadastro realizado com sucesso!'
-            icon={<Check size={20} color={'#ffffff'} />}
-            onConfirm={() => router.navigate('/')}
-            visible={true}
-          />
-        )}
+        <FeedbackBanner
+          variant='success'
+          message='Cadastro realizado com sucesso!'
+          icon={<Check size={20} color={'#ffffff'} />}
+          onConfirm={() => router.dismissTo('/')}
+          visible={isSaved}
+        />
 
-        {error && (
-          <FeedbackBanner
-            variant='error'
-            message={'Não foi possível salvar o pet.'}
-            icon={<ExclamationMarkIcon size={20} color={'#ffffff'} />}
-            onConfirm={() => router.navigate('/')}
-            visible={true}
-          />
-        )}
+        <FeedbackBanner
+          variant='error'
+          message={'Não foi possível salvar o pet.'}
+          icon={<ExclamationMarkIcon size={20} color={'#ffffff'} />}
+          onConfirm={clearError}
+          visible={error !== null}
+        />
 
         <PrimaryButton
           title='Cadastrar pet'
