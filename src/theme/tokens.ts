@@ -24,6 +24,8 @@ export const colors = {
   divider: '#F1F4F1', // divisores de listas
   dividerTableHeader: '#F3F7F4', // cabeçalho de tabela
   border: '#C4CFC9', // bordas tracejadas, toggles desligados
+  overlay: 'rgba(38, 51, 46, 0.5)',
+  bgCardDanger: '#C26657',
 
   // Texto
   text: '#26332E', // texto principal e títulos
@@ -135,3 +137,14 @@ export const shadows = {
     elevation: 12,
   },
 } as const;
+
+export const modalsBtn = {
+  sucess: {
+    backgroundColor: colors.secondary,
+    colors: colors.textOnPrimary,
+  },
+  error: {
+    backgroundColor: colors.secondary,
+    colors: '#C26657',
+  },
+};

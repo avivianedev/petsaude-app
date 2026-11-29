@@ -1,3 +1,4 @@
+import { FeedbackBanner } from '@/components/FeedbackBanner';
 import { InputDefault } from '@/components/InputDefault';
 import { Label } from '@/components/Label';
 import { PrimaryButton } from '@/components/PrimaryButton';
@@ -16,7 +17,7 @@ import {
   typography,
 } from '@/theme/tokens';
 import { DateTimePicker } from '@expo/ui/community/datetime-picker';
-import { Link } from 'expo-router';
+import { Link, router } from 'expo-router';
 import { useState } from 'react';
 import {
   KeyboardAvoidingView,
@@ -27,8 +28,11 @@ import {
   View,
 } from 'react-native';
 
+import { Check, ExclamationMarkIcon } from 'lucide-react-native';
+
 export default function Register() {
   const [showPicker, setShowPicker] = useState(false);
+  const [isSaved, setIsSaved] = useState(false);
   const breedsBySpecies: Record<string, string[]> = breeds;
   const today = new Date();
   const { savePet, error, isSaving } = useCreatePet();
@@ -38,9 +42,11 @@ export default function Register() {
   };
 
   const handleSubmit = async () => {
-    await savePet(form);
+    const result = await savePet(form);
+    if (result !== null) {
+      setIsSaved(true);
+    }
   };
-
   const [form, setForm] = useState({
     name: '',
     species: '',
@@ -55,7 +61,6 @@ export default function Register() {
   });
 
   const breedOptions = breedsBySpecies[form.species] ?? [];
-
   const errors = validatePet(form, formatDate(today));
   const isValid = Object.keys(errors).length === 0;
 
@@ -191,10 +196,25 @@ export default function Register() {
         />
 
         <Link href='/'>Voltar ao início</Link>
-        {error !== null && (
-          <Text accessibilityRole='alert' style={styles.errorMessage}>
-            {error}
-          </Text>
+
+        {isSaved && (
+          <FeedbackBanner
+            variant='success'
+            message='Cadastro realizado com sucesso!'
+            icon={<Check size={20} color={'#ffffff'} />}
+            onConfirm={() => router.navigate('/')}
+            visible={true}
+          />
+        )}
+
+        {error && (
+          <FeedbackBanner
+            variant='error'
+            message={'Não foi possível salvar o pet.'}
+            icon={<ExclamationMarkIcon size={20} color={'#ffffff'} />}
+            onConfirm={() => router.navigate('/')}
+            visible={true}
+          />
         )}
 
         <PrimaryButton
@@ -241,10 +261,5 @@ const styles = StyleSheet.create({
   content: {
     padding: spacing.lg,
     paddingVertical: spacing.xxl,
-  },
-  errorMessage: {
-    ...typography.caption,
-    color: colors.danger,
-    textAlign: 'center',
   },
 });

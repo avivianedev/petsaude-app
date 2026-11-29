@@ -10,6 +10,7 @@ export const useCreatePet = () => {
   async function savePet(petForm: PetForm) {
     setError(null);
     setIsSaving(true);
+
     try {
       const db = await getDatabase();
       const data = toNewPet(petForm);
