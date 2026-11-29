@@ -28,6 +28,7 @@ import {
   View,
 } from 'react-native';
 
+import { PetPhotoPicker } from '@/components/PetPhotoPicker';
 import { Check, ExclamationMarkIcon } from 'lucide-react-native';
 
 export default function Register() {
@@ -72,6 +73,7 @@ export default function Register() {
         keyboardShouldPersistTaps='handled'
       >
         <Text style={styles.title}>Novo Pet</Text>
+        <PetPhotoPicker name={form.name} />
 
         <Label text='Nome do pet' />
         <InputDefault
