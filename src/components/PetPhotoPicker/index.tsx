@@ -7,9 +7,14 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 type PetPhotoPickerProps = {
   name?: string;
   photoUri?: string;
+  onPress: () => void;
 };
 
-export const PetPhotoPicker = ({ name, photoUri }: PetPhotoPickerProps) => {
+export const PetPhotoPicker = ({
+  name,
+  photoUri,
+  onPress,
+}: PetPhotoPickerProps) => {
   const initial = name && getPetInitial(name);
 
   const renderCircleContent = () => {
@@ -22,10 +27,16 @@ export const PetPhotoPicker = ({ name, photoUri }: PetPhotoPickerProps) => {
     <View style={styles.container}>
       <View style={styles.circle}>
         {renderCircleContent()}
-        <Pressable style={styles.btnPlus}>
+        <Pressable
+          onPress={onPress}
+          accessibilityRole='button'
+          accessibilityLabel='Adicionar foto do pet'
+          style={styles.btnPlus}
+        >
           <Plus color={colors.textOnPrimary} />
         </Pressable>
       </View>
+      <Text style={styles.addDescription}>Adicionar foto do pet</Text>
     </View>
   );
 };
@@ -40,8 +51,8 @@ const styles = StyleSheet.create({
     borderColor: colors.primary,
     borderStyle: 'dashed',
     borderRadius: radius.full,
-    width: 200,
-    height: 200,
+    width: 150,
+    height: 150,
     backgroundColor: colors.primarySurface,
     alignItems: 'center',
     justifyContent: 'center',
@@ -49,8 +60,8 @@ const styles = StyleSheet.create({
 
   btnPlus: {
     backgroundColor: colors.primary,
-    padding: spacing.md,
-    borderRadius: radius.full,
+    padding: spacing.sm,
+    borderRadius: radius.xl,
     position: 'absolute',
     bottom: 0,
     right: 0,
@@ -63,5 +74,10 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     borderRadius: radius.full,
+  },
+  addDescription: {
+    ...typography.headingSm,
+    marginTop: spacing.xxs,
+    color: colors.primary,
   },
 });

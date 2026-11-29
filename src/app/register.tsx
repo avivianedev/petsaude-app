@@ -29,6 +29,7 @@ import {
 } from 'react-native';
 
 import { PetPhotoPicker } from '@/components/PetPhotoPicker';
+import { usePetPhoto } from '@/hooks/usePetPhoto';
 import { Check, ExclamationMarkIcon } from 'lucide-react-native';
 
 export default function Register() {
@@ -37,6 +38,7 @@ export default function Register() {
   const breedsBySpecies: Record<string, string[]> = breeds;
   const today = new Date();
   const { savePet, error, isSaving, clearError } = useCreatePet();
+  const { pickImage } = usePetPhoto();
 
   const handleSelect = (item: string) => {
     setForm({ ...form, breed: item });
@@ -48,6 +50,12 @@ export default function Register() {
       setIsSaved(true);
     }
   };
+
+  const handlePickPhoto = async () => {
+    const uri = await pickImage();
+    if (uri) setForm({ ...form, photoUri: uri });
+  };
+
   const [form, setForm] = useState({
     name: '',
     species: '',
@@ -59,6 +67,7 @@ export default function Register() {
     otherSpecies: '',
     neutered: '',
     coat: '',
+    photoUri: '',
   });
 
   const breedOptions = breedsBySpecies[form.species] ?? [];
@@ -73,7 +82,11 @@ export default function Register() {
         keyboardShouldPersistTaps='handled'
       >
         <Text style={styles.title}>Novo Pet</Text>
-        <PetPhotoPicker name={form.name} />
+        <PetPhotoPicker
+          name={form.name}
+          onPress={handlePickPhoto}
+          photoUri={form.photoUri}
+        />
 
         <Label text='Nome do pet' />
         <InputDefault
