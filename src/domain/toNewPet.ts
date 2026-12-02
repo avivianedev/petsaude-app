@@ -12,6 +12,7 @@ export type PetForm = {
   otherSpecies: string;
   neutered: string;
   coat: string;
+  photoUri: string;
 };
 
 export const getNeutered = (neutered: string) => {
@@ -34,6 +35,7 @@ export const toNewPet = (form: PetForm): NewPet => {
     microchip: form.microchip.trim() || undefined,
     peso: parseDecimal(form.weight),
     castrado: getNeutered(form.neutered),
+    foto: form.photoUri || undefined,
   };
 
   return newPet;
