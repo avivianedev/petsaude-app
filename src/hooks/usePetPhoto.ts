@@ -14,5 +14,20 @@ export const usePetPhoto = () => {
     return result.assets[0].uri;
   };
 
-  return { pickImage };
+  const takePhoto = async () => {
+    const allow = await ImagePicker.requestCameraPermissionsAsync();
+
+    if (!allow.granted) return null;
+    const result = await ImagePicker.launchCameraAsync({
+      mediaTypes: ['images'],
+      allowsEditing: true,
+      quality: 1,
+      aspect: [1, 1],
+    });
+
+    if (result.canceled) return null;
+    return result.assets[0].uri;
+  };
+
+  return { pickImage, takePhoto };
 };

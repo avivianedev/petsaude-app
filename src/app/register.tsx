@@ -20,6 +20,7 @@ import { DateTimePicker } from '@expo/ui/community/datetime-picker';
 import { Link, router } from 'expo-router';
 import { useState } from 'react';
 import {
+  Alert,
   KeyboardAvoidingView,
   Pressable,
   ScrollView,
@@ -38,7 +39,7 @@ export default function Register() {
   const breedsBySpecies: Record<string, string[]> = breeds;
   const today = new Date();
   const { savePet, error, isSaving, clearError } = useCreatePet();
-  const { pickImage } = usePetPhoto();
+  const { pickImage, takePhoto } = usePetPhoto();
 
   const handleSelect = (item: string) => {
     setForm({ ...form, breed: item });
@@ -51,9 +52,27 @@ export default function Register() {
     }
   };
 
-  const handlePickPhoto = async () => {
-    const uri = await pickImage();
+  const handleSetPhoto = async (getPhoto: () => Promise<string | null>) => {
+    const uri = await getPhoto();
     if (uri) setForm({ ...form, photoUri: uri });
+  };
+
+  const showPhotoOptions = () => {
+    Alert.alert(
+      'Selecionar foto',
+      'Como você quer adicionar a foto?',
+      [
+        {
+          text: 'Tirar foto',
+          onPress: () => handleSetPhoto(takePhoto),
+        },
+        {
+          text: 'Escolher foto',
+          onPress: () => handleSetPhoto(pickImage),
+        },
+      ],
+      { cancelable: true },
+    );
   };
 
   const [form, setForm] = useState({
@@ -84,7 +103,7 @@ export default function Register() {
         <Text style={styles.title}>Novo Pet</Text>
         <PetPhotoPicker
           name={form.name}
-          onPress={handlePickPhoto}
+          onPress={showPhotoOptions}
           photoUri={form.photoUri}
         />
 
