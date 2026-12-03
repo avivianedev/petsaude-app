@@ -29,6 +29,11 @@ export interface Pet {
   castrado: number | null;
 }
 
+export type PetSummary = Pick<
+  Pet,
+  'id_pet' | 'nome_pet' | 'raca' | 'data_nascimento' | 'foto'
+>;
+
 export const createPet = async (db: Database, pet: NewPet): Promise<number> => {
   const result = await db.runAsync(
     `
@@ -64,4 +69,12 @@ export const getPetById = async (
   );
 
   return pet;
+};
+
+export const listPets = async (db: Database): Promise<PetSummary[]> => {
+  const pets = await db.getAllAsync<PetSummary>(
+    'SELECT id_pet,nome_pet,raca,data_nascimento,foto from pet ORDER BY id_pet',
+    [],
+  );
+  return pets;
 };
