@@ -33,6 +33,14 @@
           "imageWidth": 76
         }
       ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "O PetSaúde usa a câmera para você tirar a foto do seu pet.",
+          "photosPermission": "O PetSaúde acessa suas fotos para você escolher a imagem do seu pet.",
+          "microphonePermission": false
+        }
+      ],
       "expo-sqlite"
     ],
     "experiments": {

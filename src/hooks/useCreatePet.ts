@@ -1,6 +1,7 @@
 import { PetForm, toNewPet } from '@/domain/toNewPet';
 import { getDatabase } from '@/repositories/database';
 import { createPet } from '@/repositories/petRepository';
+import { savePetPhoto } from '@/repositories/photoStorage';
 import { useState } from 'react';
 
 export const useCreatePet = () => {
@@ -10,10 +11,15 @@ export const useCreatePet = () => {
   async function savePet(petForm: PetForm) {
     setError(null);
     setIsSaving(true);
+    let photoToSave = petForm.photoUri;
 
     try {
       const db = await getDatabase();
-      const data = toNewPet(petForm);
+      if (photoToSave) {
+        photoToSave = await savePetPhoto(photoToSave);
+      }
+
+      const data = toNewPet({ ...petForm, photoUri: photoToSave });
       const id = await createPet(db, data);
 
       return id;

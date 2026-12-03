@@ -11,6 +11,7 @@ const validForm = {
   microchip: '',
   weight: '',
   neutered: '',
+  photoUri: '',
 };
 
 describe('toNewPet', () => {
@@ -118,5 +119,17 @@ describe('toNewPet', () => {
     const result = toNewPet({ ...validForm, neutered });
 
     expect(result.castrado).toBeUndefined();
+  });
+  it('maps the photo URI to the photo column', () => {
+    const photoUri = '/foto/pet';
+    const result = toNewPet({ ...validForm, photoUri });
+
+    expect(result.foto).toBe(photoUri);
+  });
+  it('returns undefined when the photo is empty', () => {
+    const photoUri = '';
+    const result = toNewPet({ ...validForm, photoUri });
+
+    expect(result.foto).toBeUndefined();
   });
 });
