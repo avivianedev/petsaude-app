@@ -1,8 +1,7 @@
-import { getPetInitial } from '@/domain/petInitial';
 import { colors, radius, spacing, typography } from '@/theme/tokens';
-import { Image } from 'expo-image';
-import { Camera, Plus } from 'lucide-react-native';
+import { Plus } from 'lucide-react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { PetAvatar } from '../PetAvatar';
 
 type PetPhotoPickerProps = {
   name?: string;
@@ -15,18 +14,10 @@ export const PetPhotoPicker = ({
   photoUri,
   onPress,
 }: PetPhotoPickerProps) => {
-  const initial = name && getPetInitial(name);
-
-  const renderCircleContent = () => {
-    if (photoUri)
-      return <Image style={styles.image} source={{ uri: photoUri }} />;
-    if (initial) return <Text style={styles.avatar}>{initial}</Text>;
-    return <Camera color={colors.primary} size={50} />;
-  };
   return (
     <View style={styles.container}>
       <View style={styles.circle}>
-        {renderCircleContent()}
+        <PetAvatar name={name} photoUri={photoUri} />
         <Pressable
           onPress={onPress}
           accessibilityRole='button'
