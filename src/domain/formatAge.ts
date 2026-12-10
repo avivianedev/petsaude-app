@@ -1,4 +1,4 @@
-export const formatAge = (birthDate: string, today: string) => {
+export const formatAge = (birthDate: string | null, today: string) => {
   if (!birthDate) return null;
   const [year, month, day] = birthDate.split('-').map(Number);
   const [currentYear, currentMonth, currentDay] = today.split('-').map(Number);
