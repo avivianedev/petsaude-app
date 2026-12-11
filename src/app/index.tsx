@@ -1,21 +1,17 @@
 import { HeroHeader } from '@/components/HeroHeader';
 import { PetCarousel } from '@/components/PetCarousel';
-import { formatDate } from '@/domain/date';
-import { useListPets } from '@/hooks/useListPets';
+import { formatWeekdayDate } from '@/domain/date';
 import { colors, typography } from '@/theme/tokens';
 import { Link } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 export default function Index() {
-  const { pets } = useListPets();
-  const today = formatDate(new Date());
-  const insets = useSafeAreaInsets();
+  const today = new Date();
 
   return (
     <View style={styles.container}>
       <HeroHeader>
-        <Text style={styles.date}>sexta, 24 de julho</Text>
+        <Text style={styles.date}>{formatWeekdayDate(today)}</Text>
         <Text style={styles.title}>Olá, Tutor</Text>
         <PetCarousel />
       </HeroHeader>
