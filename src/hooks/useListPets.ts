@@ -1,15 +1,18 @@
 import { getDatabase } from '@/repositories/database';
 import { listPets, PetSummary } from '@/repositories/petRepository';
-import { useEffect, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
 
 export const useListPets = () => {
   const [error, setError] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [pets, setPets] = useState<PetSummary[]>([]);
 
-  useEffect(() => {
-    getPet();
-  }, []);
+  useFocusEffect(
+    useCallback(() => {
+      getPet();
+    }, []),
+  );
 
   async function getPet() {
     setError(null);
