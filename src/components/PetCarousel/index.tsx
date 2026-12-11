@@ -4,6 +4,7 @@ import { useListPets } from '@/hooks/useListPets';
 import { getPhotoUri } from '@/repositories/photoStorage';
 import { colors, radius, shadows, spacing, typography } from '@/theme/tokens';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { AddPetCard } from '../AddPetCard';
 import { PetAvatar } from '../PetAvatar';
 
 export const PetCarousel = () => {
@@ -25,7 +26,9 @@ export const PetCarousel = () => {
 
             <Text style={styles.name}>{item.nome_pet}</Text>
             <View style={styles.details}>
-              <Text style={styles.detailText}>{item.raca}</Text>
+              <Text numberOfLines={1} style={styles.detailText}>
+                {item.raca}
+              </Text>
               <Text style={styles.detailText}>
                 {formatAge(item.data_nascimento, today)}
               </Text>
@@ -38,6 +41,7 @@ export const PetCarousel = () => {
         keyExtractor={item => String(item.id_pet)}
         horizontal={true}
         contentContainerStyle={{ gap: spacing.md }}
+        ListFooterComponent={<AddPetCard />}
       />
     </View>
   );
@@ -58,8 +62,8 @@ const styles = StyleSheet.create({
     borderColor: colors.primary,
     borderWidth: 1,
     alignItems: 'center',
-    justifyContent: 'center',
     width: 160,
+    height: 210,
     gap: spacing.xs,
     backgroundColor: '#F4FAF9',
     borderRadius: radius.xl,
@@ -91,6 +95,7 @@ const styles = StyleSheet.create({
   badge: {
     backgroundColor: colors.primarySurface,
     padding: spacing.xxs,
+    marginTop: 'auto',
   },
   badgeText: {
     ...typography.badge,
