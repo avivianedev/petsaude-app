@@ -13,3 +13,13 @@ export const formatDate = (date: Date) => {
 
   return dateFormatted;
 };
+
+export const formatWeekdayDate = (data: Date) => {
+  const dateFormatted = new Intl.DateTimeFormat('pt-BR', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+  });
+
+  return dateFormatted.format(data).replace('-feira', '');
+};
