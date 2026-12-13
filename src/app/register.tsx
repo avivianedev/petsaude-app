@@ -229,7 +229,9 @@ export default function Register() {
           onChangeText={text => setForm({ ...form, coat: text })}
         />
 
-        <Link href='/'>Voltar ao início</Link>
+        <Link href={'/'} dismissTo>
+          Voltar ao início
+        </Link>
 
         <FeedbackBanner
           variant='success'
