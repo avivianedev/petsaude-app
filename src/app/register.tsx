@@ -17,7 +17,7 @@ import {
   typography,
 } from '@/theme/tokens';
 import { DateTimePicker } from '@expo/ui/community/datetime-picker';
-import { Link, router } from 'expo-router';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import {
   Alert,
@@ -30,6 +30,7 @@ import {
 } from 'react-native';
 
 import { PetPhotoPicker } from '@/components/PetPhotoPicker';
+import { ScreenHeader } from '@/components/ScreenHeader';
 import { usePetPhoto } from '@/hooks/usePetPhoto';
 import { Check, ExclamationMarkIcon } from 'lucide-react-native';
 
@@ -100,7 +101,7 @@ export default function Register() {
         contentContainerStyle={styles.content}
         keyboardShouldPersistTaps='handled'
       >
-        <Text style={styles.title}>Novo Pet</Text>
+        <ScreenHeader title='Novo Pet' />
         <PetPhotoPicker
           name={form.name}
           onPress={showPhotoOptions}
@@ -228,10 +229,6 @@ export default function Register() {
           value={form.coat}
           onChangeText={text => setForm({ ...form, coat: text })}
         />
-
-        <Link href={'/'} dismissTo>
-          Voltar ao início
-        </Link>
 
         <FeedbackBanner
           variant='success'
