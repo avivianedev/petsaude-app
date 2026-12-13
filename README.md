@@ -1,56 +1,105 @@
-# Welcome to your Expo app 👋
+# PetSaúde 🐾
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+App mobile para controle da saúde dos pets: cadastro, vacinas, medicamentos e
+carteira de vacinação, tudo guardado no próprio aparelho.
 
-## Get started
+> Vacinas, medicamentos e carteira de vacinação estão no [roadmap](#roadmap).
 
-1. Install dependencies
+![status](https://img.shields.io/badge/status-em%20desenvolvimento-yellow)
+![license](https://img.shields.io/badge/license-MIT-blue)
 
-   ```bash
-   npm install
-   ```
+## Telas
 
-2. Start the app
+<p>
+  <img src="docs/screenshots/home.png" alt="Tela inicial com carrossel de pets" width="220">
+  <img src="docs/screenshots/home_02.png" alt="Carrossel com card de novo pet" width="220">
+  <img src="docs/screenshots/Cadastro.png" alt="Formulário de cadastro de pet" width="220">
+  <img src="docs/screenshots/Cadastro_02.png" alt="Confirmação de cadastro realizado" width="220">
+</p>
 
-   ```bash
-   npx expo start
-   ```
+## O que já funciona
 
-In the output, you'll find options to open the app in a
+- **Cadastro de pet** com nome, espécie, sexo, nascimento, raça (lista filtrada
+  pela espécie), peso, microchip, castração e cor do pelo.
+- **Validações** de campos obrigatórios, de data de nascimento futura e de peso.
+- **Foto do pet** pela câmera ou pela galeria, com inicial do nome como
+  alternativa quando não há foto.
+- **Tela inicial** com carrossel horizontal dos pets cadastrados, mostrando
+  foto, nome, raça e idade calculada a partir da data de nascimento.
+- **Card "Adicionar Novo Pet"** no fim do carrossel, e lista atualizada
+  automaticamente ao voltar do cadastro.
+- **Armazenamento local** em SQLite: os dados e as fotos ficam no aparelho, sem
+  servidor.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Roadmap
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+- [x] Banco de dados local e modelagem
+- [x] Cadastro de pet com foto
+- [x] Tela inicial com carrossel de pets
+- [ ] Navegação inferior (Início, Pets, Carteira e Ajustes)
+- [ ] Perfil do pet
+- [ ] Registro de vacinas
+- [ ] Registro de medicamentos
+- [ ] Status de saúde por pet ("em dia", "reforço próximo", "atrasada")
+- [ ] Próximos compromissos na tela inicial
+- [ ] Carteira de vacinação em PDF
+- [ ] Ajustes, perfil do tutor e notificações
 
-## Get a fresh project
+## Tecnologias
 
-When you're ready, run:
+- [Expo](https://expo.dev) SDK 57 e React Native 0.86, com TypeScript
+- [Expo Router](https://docs.expo.dev/router/introduction/) para navegação
+  baseada em arquivos
+- [expo-sqlite](https://docs.expo.dev/versions/latest/sdk/sqlite/) para o banco
+  de dados local
+- expo-image-picker e expo-file-system para foto e armazenamento de arquivos
+- Jest com jest-expo para testes (os testes do repositório rodam em SQLite em
+  memória)
+- ESLint e GitHub Actions (lint e testes a cada pull request)
 
-```bash
-npm run reset-project
+## Arquitetura
+
+O código é dividido em quatro camadas, cada uma com uma única responsabilidade:
+
+| Camada         | Responsabilidade                                                           |
+| -------------- | -------------------------------------------------------------------------- |
+| `components`   | Renderizar a interface e os estados recebidos                              |
+| `hooks`        | Gerenciar estado e ciclo de vida, coordenando domínio e dados              |
+| `domain`       | Regras de negócio puras (validação, cálculo de idade, formatação de datas) |
+| `repositories` | Acesso aos dados (banco SQLite e arquivos de foto)                         |
+
+A regra de negócio fica isolada do React, então a camada `domain` é testada com
+testes unitários rápidos. A decisão e as alternativas consideradas estão
+registradas em [ADR 0001](docs/adr/0001-arquitetura-quatro-camadas.md).
+
+```text
+src/
+├── app/            # Rotas (Expo Router)
+├── components/     # Componentes visuais
+├── hooks/          # Estado e orquestração
+├── domain/         # Regras de negócio
+├── repositories/   # Banco de dados e arquivos
+├── theme/          # Design tokens
+└── data/           # Dados estáticos (lista de raças)
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## Como rodar
 
-### Other setup steps
+Pré-requisitos: Node 20 e um emulador Android ou o app
+[Expo Go](https://expo.dev/go) em um celular.
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```bash
+npm install
+npx expo start
+```
 
-## Learn more
+No terminal do Expo, pressione `a` para abrir no emulador Android, ou leia o QR
+code com o Expo Go.
 
-To learn more about developing your project with Expo, look at the following resources:
+## Testes e qualidade
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+```bash
+npx jest              # testes
+npm run lint          # lint
+npx tsc --noEmit      # verificação de tipos
+```
