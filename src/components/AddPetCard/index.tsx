@@ -6,10 +6,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 export const AddPetCard = () => {
   return (
     <View style={styles.card}>
-      <Pressable
-        style={styles.btn}
-        onPress={() => router.dismissTo('/register')}
-      >
+      <Pressable style={styles.btn} onPress={() => router.push('/register')}>
         <Plus color={colors.textOnPrimary} />
       </Pressable>
 
