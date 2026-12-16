@@ -36,7 +36,7 @@ carteira de vacinação, tudo guardado no próprio aparelho.
 - [x] Banco de dados local e modelagem
 - [x] Cadastro de pet com foto
 - [x] Tela inicial com carrossel de pets
-- [ ] Navegação inferior (Início, Pets, Carteira e Ajustes)
+- [x] Navegação inferior (Início, Pets, Carteira e Ajustes)
 - [ ] Perfil do pet
 - [ ] Registro de vacinas
 - [ ] Registro de medicamentos
