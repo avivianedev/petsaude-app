@@ -1,5 +1,5 @@
-import type { NewPet } from '@/repositories/petRepository';
 import { parseDecimal } from './number';
+import type { NewPet } from './pet';
 
 export type PetForm = {
   name: string;
