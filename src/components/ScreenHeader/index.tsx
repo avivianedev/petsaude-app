@@ -27,6 +27,7 @@ export const ScreenHeader = ({ title }: ScreenHeaderProps) => {
 
 const styles = StyleSheet.create({
   container: {
+    paddingHorizontal: spacing.lg,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',

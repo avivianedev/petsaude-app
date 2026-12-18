@@ -1,0 +1,28 @@
+import { getDatabase } from '@/repositories/database';
+import { getPetById, Pet } from '@/repositories/petRepository';
+import { useEffect, useState } from 'react';
+
+export const useGetPet = (id: number) => {
+  const [error, setError] = useState<string | null>(null);
+  const [pet, setPet] = useState<Pet | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+
+  useEffect(() => {
+    async function loadPet() {
+      setError(null);
+      try {
+        setIsLoading(true);
+        const db = await getDatabase();
+        const result = await getPetById(db, id);
+        setPet(result);
+      } catch {
+        setError('Não foi possível carregar o pet.');
+      } finally {
+        setIsLoading(false);
+      }
+    }
+    loadPet();
+  }, [id]);
+
+  return { pet, isLoading, error };
+};
