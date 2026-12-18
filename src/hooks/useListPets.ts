@@ -1,5 +1,6 @@
+import { PetSummary } from '@/domain/pet';
 import { getDatabase } from '@/repositories/database';
-import { listPets, PetSummary } from '@/repositories/petRepository';
+import { listPets } from '@/repositories/petRepository';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 

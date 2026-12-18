@@ -1,5 +1,6 @@
+import { Pet } from '@/domain/pet';
 import { getDatabase } from '@/repositories/database';
-import { getPetById, Pet } from '@/repositories/petRepository';
+import { getPetById } from '@/repositories/petRepository';
 import { useEffect, useState } from 'react';
 
 export const useGetPet = (id: number) => {

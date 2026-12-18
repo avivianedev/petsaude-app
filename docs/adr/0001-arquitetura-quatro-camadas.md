@@ -30,6 +30,14 @@ responsabilidade única:
 - **domain** (Camada de Negócio) - Onde ficam as regras de negócio.
 - **repositories** (Camada de Dados) - Encapsula a lógica de acesso a dados.
 
+Regra de dependência: as dependências apontam para o domínio. Os repositórios,
+hooks e componentes importam os tipos e as regras de domain, e o domain não
+importa de nenhuma outra camada.
+
+Ressalva atual: os tipos de entidade em domain/pet.ts ainda usam os nomes do
+banco (nome_pet, data_nascimento). Decidi manter assim por ora e converter para
+inglês e camelCase, com um mapeamento no repositório, em uma etapa futura.
+
 ## Alternativas consideradas
 
 Inicialmente cogitei a arquitetura MVC, porém no React não possuímos equivalente

@@ -1,6 +1,6 @@
 import { formatDisplayDate } from '@/domain/date';
 import { formatNeutered } from '@/domain/formatNeutered';
-import { Pet } from '@/repositories/petRepository';
+import { Pet } from '@/domain/pet';
 import { colors, radius, shadows, spacing } from '@/theme/tokens';
 import { StyleSheet, View } from 'react-native';
 import { DataField } from '../DataField';
