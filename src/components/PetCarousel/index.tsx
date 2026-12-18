@@ -3,7 +3,8 @@ import { formatAge } from '@/domain/formatAge';
 import { useListPets } from '@/hooks/useListPets';
 import { getPhotoUri } from '@/repositories/photoStorage';
 import { colors, radius, shadows, spacing, typography } from '@/theme/tokens';
-import { FlatList, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 import { AddPetCard } from '../AddPetCard';
 import { PetAvatar } from '../PetAvatar';
 
@@ -16,7 +17,16 @@ export const PetCarousel = () => {
       <FlatList
         data={pets}
         renderItem={({ item }) => (
-          <View style={styles.card} key={item.id_pet}>
+          <Pressable
+            style={styles.card}
+            key={item.id_pet}
+            onPress={() =>
+              router.push({
+                pathname: '/pet/[id]',
+                params: { id: item.id_pet },
+              })
+            }
+          >
             <View style={styles.avatarFrame}>
               <PetAvatar
                 name={item.nome_pet}
@@ -36,7 +46,7 @@ export const PetCarousel = () => {
             <View style={styles.badge}>
               <Text style={styles.badgeText}>EM DIA</Text>
             </View>
-          </View>
+          </Pressable>
         )}
         keyExtractor={item => String(item.id_pet)}
         horizontal={true}

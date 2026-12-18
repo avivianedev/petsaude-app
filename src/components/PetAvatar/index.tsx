@@ -6,7 +6,7 @@ import { StyleSheet, Text } from 'react-native';
 
 type PetAvatarProps = {
   name?: string;
-  photoUri?: string;
+  photoUri?: string | null;
 };
 
 export const PetAvatar = ({ name, photoUri }: PetAvatarProps) => {
