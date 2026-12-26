@@ -9,7 +9,6 @@ import { VaccinesTab } from '@/components/VaccinesTab';
 import { formatDate } from '@/domain/date';
 import { formatAge } from '@/domain/formatAge';
 import { useGetPet } from '@/hooks/useGetPet';
-import { getPhotoUri } from '@/repositories/photoStorage';
 import { colors, radius, spacing, typography } from '@/theme/tokens';
 import { useLocalSearchParams } from 'expo-router';
 import { CircleAlert, PawPrint } from 'lucide-react-native';
@@ -21,7 +20,7 @@ type ProfileTab = 'Vacinas' | 'Medicamentos' | 'Dados';
 export default function PetProfileScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const petId = Number(id);
-  const { pet, isLoading, error } = useGetPet(petId);
+  const { pet, isLoading, error, photoUri } = useGetPet(petId);
   const today = formatDate(new Date());
   const [option, setOption] = useState<ProfileTab>('Vacinas');
 
@@ -62,7 +61,7 @@ export default function PetProfileScreen() {
       <ScreenHeader title='Perfil do Pet' />
 
       <View style={styles.avatarFrame}>
-        <PetAvatar name={pet.nome_pet} photoUri={getPhotoUri(pet.foto)} />
+        <PetAvatar name={pet.nome_pet} photoUri={photoUri} />
       </View>
 
       <Text style={styles.name}>{pet.nome_pet}</Text>
