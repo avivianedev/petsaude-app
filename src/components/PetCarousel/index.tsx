@@ -1,7 +1,6 @@
 import { formatDate } from '@/domain/date';
 import { formatAge } from '@/domain/formatAge';
 import { useListPets } from '@/hooks/useListPets';
-import { getPhotoUri } from '@/repositories/photoStorage';
 import { colors, radius, shadows, spacing, typography } from '@/theme/tokens';
 import { router } from 'expo-router';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -28,10 +27,7 @@ export const PetCarousel = () => {
             }
           >
             <View style={styles.avatarFrame}>
-              <PetAvatar
-                name={item.nome_pet}
-                photoUri={getPhotoUri(item.foto)}
-              />
+              <PetAvatar name={item.nome_pet} photoUri={item.photoUri} />
             </View>
 
             <Text style={styles.name}>{item.nome_pet}</Text>
