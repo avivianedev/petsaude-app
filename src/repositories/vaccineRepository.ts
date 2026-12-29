@@ -1,4 +1,4 @@
-import { NewVaccine } from '@/domain/vaccine';
+import { NewVaccine, VaccineSummary } from '@/domain/vaccine';
 import { Database } from './types';
 
 export const createVaccine = async (
@@ -31,4 +31,23 @@ export const createVaccine = async (
     await db.execAsync('ROLLBACK');
     throw error;
   }
+};
+
+export const listVaccinesByPetId = async (
+  db: Database,
+  petId: number,
+): Promise<VaccineSummary[]> => {
+  const vaccines = await db.getAllAsync<VaccineSummary>(
+    `
+    SELECT v.id_vacina AS id, v.nome_vacina AS name, a.data_aplicacao AS applicationDate, a.proxima_dose AS nextDose
+    FROM vacina as v
+    LEFT JOIN aplicacao a ON a.id_vacina = v.id_vacina
+    WHERE v.id_pet = ?
+    ORDER BY applicationDate DESC
+    
+    `,
+    [petId],
+  );
+
+  return vaccines;
 };
