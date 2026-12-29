@@ -50,21 +50,21 @@ describe('formatAge', () => {
 
     expect(result).toBe('Recém-nascido');
   });
-  it('Aniversário ainda não chegou, em mês anterior', () => {
+  it('returns one year less when the birthday month has not arrived yet', () => {
     const today = '2026-11-04';
     const date = '2023-12-20';
     const result = formatAge(date, today);
 
     expect(result).toBe('2 anos');
   });
-  it('Virada de ano com menos de um ano', () => {
+  it('returns "Recém-nascido" when the year has changed but less than a month has passed', () => {
     const today = '2026-01-05';
     const date = '2025-12-20';
     const result = formatAge(date, today);
 
     expect(result).toBe('Recém-nascido');
   });
-  it('Menos de um mês, em mês diferente', () => {
+  it('returns "Recém-nascido" when the month has changed but less than a month has passed', () => {
     const today = '2026-12-04';
     const date = '2026-11-10';
     const result = formatAge(date, today);
